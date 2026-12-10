@@ -113,3 +113,11 @@ describe('General', () => {
     expect(res.status).toBe(200);
   });
 });
+
+describe('Email TLDs', () => {
+  it('accepts non-IANA TLDs such as the seeded admin@foodapp.test', async () => {
+    await createUser({ email: 'admin@foodapp.test' });
+    const res = await api().post('/api/auth/login').send({ email: 'admin@foodapp.test', password: 'Passw0rd!' });
+    expect(res.status).toBe(200);
+  });
+});

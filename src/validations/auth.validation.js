@@ -11,7 +11,7 @@ const password = Joi.string()
 
 const register = Joi.object({
   name: Joi.string().trim().min(2).max(60).required(),
-  email: Joi.string().trim().lowercase().email().required(),
+  email: Joi.string().trim().lowercase().email({ tlds: { allow: false } }).required(),
   password: password.required(),
   phone: Joi.string().trim().pattern(/^\+?[0-9]{7,15}$/).messages({
     'string.pattern.base': 'phone must be 7-15 digits, optionally starting with +',
@@ -20,7 +20,7 @@ const register = Joi.object({
 });
 
 const login = Joi.object({
-  email: Joi.string().trim().lowercase().email().required(),
+  email: Joi.string().trim().lowercase().email({ tlds: { allow: false } }).required(),
   password: Joi.string().required(),
 });
 

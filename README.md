@@ -275,7 +275,7 @@ The Postman collection runs exactly this flow, including the expected failures (
 npm test
 ```
 
-47 automated tests (Jest + Supertest) run against an **in-memory MongoDB**, so no database setup is needed and each test starts with an empty database.
+48 automated tests (Jest + Supertest) run against an **in-memory MongoDB**, so no database setup is needed and each test starts with an empty database.
 
 | Suite | Covers |
 |-------|--------|
