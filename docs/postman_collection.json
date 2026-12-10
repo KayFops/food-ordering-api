@@ -83,6 +83,16 @@
           },
           "event": [
             {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Fresh email each run so registration never collides",
+                  "pm.collectionVariables.set('customerEmail', `customer${Date.now()}@example.com`);"
+                ]
+              }
+            },
+            {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
@@ -1642,18 +1652,6 @@
           ]
         }
       ]
-    }
-  ],
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "type": "text/javascript",
-        "exec": [
-          "// Generate a unique customer email once per run",
-          "if (!pm.collectionVariables.get('customerEmail')) { pm.collectionVariables.set('customerEmail', `customer${Date.now()}@example.com`); }"
-        ]
-      }
     }
   ]
 }
