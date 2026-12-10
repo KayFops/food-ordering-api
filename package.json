@@ -1,0 +1,47 @@
+{
+  "name": "food-ordering-api",
+  "version": "1.0.0",
+  "description": "Backend MVP for a food ordering platform: menu browsing, cart, checkout, order tracking and admin management.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "jest --runInBand"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "food-ordering",
+    "rest-api"
+  ],
+  "license": "MIT",
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 60000
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.3.1",
+    "joi": "^17.13.9",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.13",
+    "morgan": "^1.12.1",
+    "swagger-ui-express": "^5.0.1",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "mongodb-memory-server": "^10.4.3",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
+  }
+}
