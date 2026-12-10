@@ -12,8 +12,8 @@ const foodSchema = new mongoose.Schema(
   { timestamps: true, versionKey: false },
 );
 
-// Text index powers ?search=; category index speeds up ?category= filters.
-foodSchema.index({ name: 'text', description: 'text' });
-foodSchema.index({ category: 1 });
+// Speeds up ?category= filters and the default "available meals" listing.
+foodSchema.index({ category: 1, isAvailable: 1 });
+foodSchema.index({ name: 1 });
 
 module.exports = mongoose.model('Food', foodSchema);
